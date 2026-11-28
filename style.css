@@ -1,0 +1,209 @@
+/* 全体の基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  background-color: #f2f5f9;
+  color: #2b2f36;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 32px 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 見出し・テキスト */
+h1 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.lead {
+  text-align: center;
+  color: #5a6270;
+  margin-bottom: 28px;
+}
+
+#start-screen,
+#result-screen {
+  text-align: center;
+}
+
+/* ボタン */
+.btn {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #3b6fd8;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #2d58b0;
+}
+
+#next-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* 進捗表示 */
+.progress {
+  margin-bottom: 20px;
+}
+
+#progress-text {
+  font-size: 0.9rem;
+  color: #5a6270;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: #e3e8ef;
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background-color: #3b6fd8;
+  transition: width 0.3s;
+}
+
+/* 問題文 */
+.question {
+  text-align: left;
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+/* 選択肢 */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  font-size: 1rem;
+  padding: 14px 16px;
+  background-color: #eef4ff;
+  border: 2px solid #b9cdf3;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #1f3f7a;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: #3b6fd8;
+  background-color: #dce8ff;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-btn.correct {
+  color: #2b2f36;
+  border-color: #2e9e5b;
+  background-color: #e8f7ee;
+}
+
+.choice-btn.wrong {
+  color: #2b2f36;
+  border-color: #d64545;
+  background-color: #fdecec;
+}
+
+/* フィードバック */
+.feedback {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: #f6f8fb;
+}
+
+.feedback-result {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.feedback-result.correct {
+  color: #2e9e5b;
+}
+
+.feedback-result.wrong {
+  color: #d64545;
+}
+
+.feedback-explanation {
+  margin-top: 4px;
+  color: #5a6270;
+}
+
+/* 結果画面 */
+.score {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #3b6fd8;
+  margin-bottom: 8px;
+}
+
+.score-message {
+  color: #5a6270;
+  margin-bottom: 28px;
+}
+
+/* スマートフォン向け */
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .question {
+    font-size: 1.1rem;
+  }
+}
